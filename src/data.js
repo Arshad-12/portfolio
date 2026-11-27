@@ -47,6 +47,8 @@ export const certifications = [
 
 export const projects = [
   {
+    slug: 'ransmap',
+    status: 'Research',
     category: 'Machine learning · Ransomware detection',
     title: 'RanSMAP',
     description:
@@ -61,7 +63,9 @@ export const projects = [
     link: '', // add GitHub link once uploaded
   },
   {
-    category: 'Identity & access · Prototype',
+    slug: 'mcp-authorization-layer',
+    status: 'Prototype',
+    category: 'Identity & access · SSO + RBAC',
     title: 'MCP Authorization Layer',
     description:
       'SSO and RBAC for MCP servers, built at Chakra Ventures as a client-approved prototype. Not in production.',
@@ -71,7 +75,9 @@ export const projects = [
     link: '',
   },
   {
-    category: 'Threat modelling · Capstone',
+    slug: 'mitre-attack-capstone',
+    status: 'Capstone',
+    category: 'Threat modelling · MITRE ATT&CK',
     title: 'MITRE ATT&CK Capstone',
     description:
       'Capstone project built around the MITRE ATT&CK framework. [Add 2–3 sentences: what you analysed or built, and the outcome.]',

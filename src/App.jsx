@@ -38,6 +38,9 @@ function Icon({ name }) {
     linkedin: <><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" /><rect x="2" y="9" width="4" height="12" /><circle cx="4" cy="4" r="2" /></>,
     mail: <><rect x="2" y="4" width="20" height="16" rx="2" /><path d="M22 7l-10 6L2 7" /></>,
     phone: <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z" />,
+    folder: <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />,
+    check: <path d="M20 6L9 17l-5-5" />,
+    external: <path d="M7 17L17 7M8 7h9v9" />,
     send: <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" />,
     download: <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" />,
   }
@@ -208,27 +211,42 @@ function Certifications() {
 function ProjectCard({ p, i }) {
   return (
     <article className="project">
-      <div className="num">{String(i + 1).padStart(2, '0')}</div>
-      <div className="project-body">
-        <p className="cat">{p.category}</p>
-        <h3>{p.title}</h3>
-        <p className="desc">{p.description}</p>
-        {p.points.length > 0 && <ul>{p.points.map((x) => <li key={x}>{x}</li>)}</ul>}
-        {p.tech.length > 0 && <div className="chips small">{p.tech.map((t) => <span key={t}>{t}</span>)}</div>}
-        {p.link && <a className="link" href={p.link} target="_blank" rel="noreferrer">View on GitHub <Icon name="arrow" /></a>}
+      <div className="project-bar">
+        <span className="path"><Icon name="folder" />~/projects/{p.slug}</span>
+        {p.status && <span className="badge">{p.status}</span>}
       </div>
-      {p.metrics.length > 0 && (
-        <div className="metrics">
-          {p.metrics.map((m) => <div key={m.label}><strong>{m.value}</strong><span>{m.label}</span></div>)}
+      <div className="project-grid">
+        <div className="project-main">
+          <p className="cat"><b>{String(i + 1).padStart(2, '0')}</b>{p.category}</p>
+          <h3>{p.title}</h3>
+          <p className="desc">{p.description}</p>
+          {p.points.length > 0 && (
+            <details className="results" open>
+              <summary>Key results ({p.points.length})</summary>
+              <ul>{p.points.map((x) => <li key={x}><Icon name="check" />{x}</li>)}</ul>
+            </details>
+          )}
+          {p.tech.length > 0 && <div className="chips small">{p.tech.map((t) => <span key={t}>{t}</span>)}</div>}
         </div>
-      )}
+        {(p.metrics.length > 0 || p.link) && (
+          <div className="project-side">
+            <div className="metrics">
+              {p.metrics.map((m) => <div key={m.label}><strong>{m.value}</strong><span>{m.label}</span></div>)}
+            </div>
+            {p.link && (
+              <a className="btn" href={p.link} target="_blank" rel="noreferrer"><Icon name="github" /> Code <Icon name="external" /></a>
+            )}
+          </div>
+        )}
+      </div>
     </article>
   )
 }
 
 function Projects() {
   return (
-    <Section id="projects" label="// projects" title="Selected work">
+    <Section id="projects" label="// projects" title={<>Things I've <span className="grad">built</span></>}>
+      <p className="muted section-intro">A few projects I'd start with: research, detection and security tooling.</p>
       <div className="projects">{projects.map((p, i) => <ProjectCard key={p.title} p={p} i={i} />)}</div>
     </Section>
   )
